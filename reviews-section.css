@@ -1,0 +1,469 @@
+/* ===== GUEST REVIEWS — self-contained; paste at the end of style.css ===== */
+.rv {
+    --r-gold: #e9a43c;
+    --r-cream: #f4ead7;
+    --r-gap: 1.1rem;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 2.6rem 0 2.4rem;
+    color: #fff;
+    background:
+        radial-gradient(ellipse 45% 60% at 8% 90%, rgba(233, 164, 60, .12), transparent 70%),
+        radial-gradient(ellipse 45% 60% at 92% 20%, rgba(255, 226, 160, .1), transparent 70%),
+        #0e2a20;
+}
+
+.rv *,
+.rv *::before,
+.rv *::after {
+    box-sizing: border-box
+}
+
+.rv h2,
+.rv p {
+    margin: 0
+}
+
+.rv a {
+    color: inherit;
+    text-decoration: none
+}
+
+.rv__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none
+}
+
+.rv-stars-bg circle {
+    animation: rvTwinkle 3.4s ease-in-out infinite
+}
+
+.rv-stars-bg circle:nth-child(2n) {
+    animation-delay: 1.2s
+}
+
+.rv-stars-bg circle:nth-child(3n) {
+    animation-delay: 2.2s
+}
+
+.rv-wave {
+    animation: rvWave 10s linear infinite
+}
+
+.rv-wave--b {
+    animation-duration: 14s;
+    animation-direction: reverse
+}
+
+.rv-fly circle {
+    animation: rvFloat 7s ease-in-out infinite
+}
+
+.rv-fly circle:nth-child(2) {
+    animation-delay: 2s
+}
+
+.rv-fly circle:nth-child(3) {
+    animation-delay: 4s
+}
+
+@keyframes rvTwinkle {
+    50% {
+        opacity: .2
+    }
+}
+
+@keyframes rvWave {
+    to {
+        transform: translateX(140px)
+    }
+}
+
+@keyframes rvFloat {
+    50% {
+        transform: translateY(-16px);
+        opacity: .3
+    }
+}
+
+.rv__wrap {
+    width: min(1100px, 100% - 2.5rem);
+    margin-inline: auto
+}
+
+/* header */
+.rv__head {
+    text-align: center;
+    margin-bottom: 1.2rem
+}
+
+.rv__eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .9rem;
+    font-size: .72rem;
+    letter-spacing: .3em;
+    color: var(--r-gold)
+}
+
+.rv__eyebrow i {
+    width: 46px;
+    height: 1px;
+    background: rgba(233, 164, 60, .7)
+}
+
+.rv__head h2 {
+    font: 500 clamp(2rem, 4vw, 2.8rem)/1.1 var(--serif, "Cormorant Garamond", Georgia, serif);
+    margin: .45rem 0 .8rem
+}
+
+.rv__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .6rem
+}
+
+.rv-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .42rem 1rem .42rem .55rem;
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255, 255, 255, .1);
+    border: 1px solid rgba(233, 164, 60, .55);
+    transition: background .3s, transform .3s, color .3s
+}
+
+.rv-pill svg {
+    width: 22px;
+    height: 22px;
+    padding: 3px;
+    border-radius: 50%;
+    background: #fff
+}
+
+.rv-pill:hover,
+.rv-pill:focus-visible {
+    background: var(--r-gold);
+    color: #0e2a20;
+    transform: translateY(-2px)
+}
+
+/* carousel track: 3 cards on desktop, then swipe */
+.rv__track {
+    display: flex;
+    gap: var(--r-gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: .5rem 0 1rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    outline: none
+}
+
+.rv__track::-webkit-scrollbar {
+    display: none
+}
+
+.rv__track:focus-visible {
+    outline: 2px solid var(--r-gold);
+    outline-offset: 4px;
+    border-radius: 12px
+}
+
+.rv-card {
+    flex: 0 0 calc((100% - 2*var(--r-gap))/3);
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 1.3rem 1.3rem 1.1rem;
+    border-radius: 22px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .06));
+    border: 1px solid rgba(233, 164, 60, .38);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .28);
+    transition: transform .4s cubic-bezier(.2, .7, .2, 1), border-color .3s, box-shadow .4s, opacity .7s;
+}
+
+.rv-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--r-gold);
+    box-shadow: 0 18px 34px rgba(0, 0, 0, .4)
+}
+
+.rv-quote {
+    position: absolute;
+    top: 1rem;
+    right: 1.1rem;
+    width: 34px;
+    height: 34px;
+    fill: var(--r-gold);
+    opacity: .28
+}
+
+.rv-stars {
+    display: flex;
+    gap: .12rem;
+    color: var(--r-gold);
+    font-size: 1.05rem;
+    letter-spacing: .05em
+}
+
+.rv-text {
+    margin: .7rem 0 1rem;
+    font-size: .93rem;
+    line-height: 1.6;
+    color: #fbf6ea;
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden
+}
+
+.rv-who {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    margin-top: auto;
+    padding-top: .8rem;
+    border-top: 1px solid rgba(255, 255, 255, .14)
+}
+
+.rv-av {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: .8rem;
+    font-weight: 700;
+    color: #0e2a20;
+    background: linear-gradient(135deg, #f3c777, #e9a43c)
+}
+
+.rv-av--1 {
+    background: linear-gradient(135deg, #bfe3c8, #6fb58a)
+}
+
+.rv-av--2 {
+    background: linear-gradient(135deg, #ffd0b0, #f08a5c)
+}
+
+.rv-av--3 {
+    background: linear-gradient(135deg, #cfd9f5, #8ea4e0)
+}
+
+.rv-av--4 {
+    background: linear-gradient(135deg, #f5d0e6, #d98ab8)
+}
+
+.rv-av--5 {
+    background: linear-gradient(135deg, #f7e6a8, #d9b84a)
+}
+
+.rv-name {
+    min-width: 0;
+    flex: 1;
+    display: grid;
+    line-height: 1.3
+}
+
+.rv-name strong {
+    font-size: .92rem
+}
+
+.rv-name small {
+    font-size: .74rem;
+    color: rgba(244, 234, 215, .82);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.rv-g {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform .3s, box-shadow .3s
+}
+
+.rv-g svg {
+    width: 20px;
+    height: 20px
+}
+
+.rv-g:hover,
+.rv-g:focus-visible {
+    transform: scale(1.14) rotate(-6deg);
+    box-shadow: 0 0 0 3px rgba(233, 164, 60, .55)
+}
+
+/* controls */
+.rv__ctrl {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem
+}
+
+.rv__arrow {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--r-gold);
+    background: rgba(255, 255, 255, .08);
+    color: var(--r-gold);
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: background .3s, color .3s, opacity .3s
+}
+
+.rv__arrow:hover:not(:disabled) {
+    background: var(--r-gold);
+    color: #0e2a20
+}
+
+.rv__arrow:disabled {
+    opacity: .35;
+    cursor: default
+}
+
+.rv__dots {
+    display: flex;
+    gap: .5rem;
+    align-items: center
+}
+
+.rv__dots button {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border-radius: 9px;
+    border: 1px solid var(--r-gold);
+    background: transparent;
+    cursor: pointer;
+    transition: width .3s, background .3s
+}
+
+.rv__dots button.is-on {
+    width: 26px;
+    background: var(--r-gold)
+}
+
+/* reveal (only when JS runs) */
+.rv-js .rv-card {
+    opacity: 0;
+    transform: translateY(20px)
+}
+
+.rv-js .rv__track.is-in .rv-card {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--i)*70ms)
+}
+
+.rv-js .rv__track.is-in .rv-card:hover {
+    transform: translateY(-5px);
+    transition-delay: 0s
+}
+
+/* tablet: 2 cards */
+@media (max-width:900px) {
+    .rv-card {
+        flex-basis: calc((100% - var(--r-gap))/2)
+    }
+}
+
+/* mobile: one card + peek of the next, swipe */
+@media (max-width:640px) {
+    .rv {
+        padding: 2.1rem 0 1.8rem;
+        --r-gap: .8rem
+    }
+
+    .rv__wrap {
+        width: 100%
+    }
+
+    .rv__head {
+        padding-inline: 1.25rem;
+        margin-bottom: .9rem
+    }
+
+    .rv__links {
+        gap: .5rem
+    }
+
+    .rv-pill {
+        font-size: .76rem;
+        padding: .35rem .85rem .35rem .45rem
+    }
+
+    .rv-pill svg {
+        width: 19px;
+        height: 19px
+    }
+
+    .rv__track {
+        padding-inline: 1.25rem;
+        scroll-padding-inline: 1.25rem
+    }
+
+    .rv-card {
+        flex-basis: min(84vw, 340px);
+        padding: 1.1rem 1.1rem .95rem;
+        border-radius: 20px
+    }
+
+    .rv-text {
+        font-size: .9rem;
+        -webkit-line-clamp: 6
+    }
+
+    .rv__arrow {
+        width: 36px;
+        height: 36px
+    }
+
+    .rv-card:hover {
+        transform: none
+    }
+
+    .rv-js .rv__track.is-in .rv-card:hover {
+        transform: none
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .rv * {
+        animation: none !important;
+        transition: none !important
+    }
+
+    .rv-js .rv-card {
+        opacity: 1;
+        transform: none
+    }
+
+    .rv__track {
+        scroll-behavior: auto
+    }
+}
