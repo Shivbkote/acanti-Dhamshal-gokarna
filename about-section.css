@@ -1,0 +1,915 @@
+/* ===== ABOUT — scene as full-section background ===== */
+.abt {
+    --abt-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+    --abt-script: "Great Vibes", "Cormorant Garamond", cursive;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    min-height: 540px;
+    background: #07151f;
+    color: var(--cream)
+}
+
+/* ----- background ----- */
+.abt__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden
+}
+
+.abt__scene {
+    position: absolute;
+    inset: -2%;
+    width: 104%;
+    height: 104%;
+    overflow: visible
+}
+
+.abt__scene [data-depth] {
+    will-change: transform;
+    transition: transform .6s var(--ease)
+}
+
+.abt__shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(180deg, #0e2a20 0, rgba(14, 42, 32, 0) 16%),
+        linear-gradient(90deg, rgba(6, 20, 15, .93) 0, rgba(6, 20, 15, .8) 34%, rgba(6, 20, 15, .3) 58%, transparent 76%),
+        linear-gradient(0deg, rgba(14, 42, 32, .85) 0, transparent 26%)
+}
+
+.abt__spot {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0;
+    transition: opacity .6s;
+    background: radial-gradient(440px circle at var(--sx, 70%) var(--sy, 40%), rgba(255, 214, 140, .2), transparent 62%)
+}
+
+.abt.is-hover .abt__spot {
+    opacity: 1
+}
+
+.abt__edge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    width: 100%;
+    height: clamp(24px, 3.4vw, 48px);
+    pointer-events: none;
+    z-index: 3
+}
+
+/* scene motion */
+.abt-sun {
+    animation: abtPulse 6s ease-in-out infinite;
+    transform-origin: 1180px 332px
+}
+
+.abt-rays {
+    animation: abtRays 9s ease-in-out infinite
+}
+
+.abt-star {
+    animation: abtTwinkle 3.6s ease-in-out infinite
+}
+
+.abt-star.s2 {
+    animation-delay: -1.8s
+}
+
+.abt-shoot {
+    opacity: 0;
+    animation: abtShoot 13s 3s linear infinite
+}
+
+.abt-cloud {
+    animation: abtCloud 70s ease-in-out infinite alternate
+}
+
+.abt-cloud.c2 {
+    animation-duration: 90s
+}
+
+.abt-cloud.c3 {
+    animation-duration: 60s;
+    animation-direction: alternate-reverse
+}
+
+.abt-glit {
+    animation: abtGlit 3.4s ease-in-out infinite
+}
+
+.abt-wv {
+    animation: abtWave 9s linear infinite
+}
+
+.abt-wv.w2 {
+    animation-duration: 12s;
+    animation-direction: reverse
+}
+
+.abt-wv.w3 {
+    animation-duration: 15s
+}
+
+.abt-foam {
+    animation: abtFoam 6s linear infinite
+}
+
+.abt-mist {
+    animation: abtMist 14s ease-in-out infinite alternate
+}
+
+/* trees stay rooted: only a light breeze leans the crown a hair, plus a tiny leaf tremble */
+.abt-pines use,
+.abt-palms use {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: abtGust 9s ease-in-out infinite, abtShiver 2.3s ease-in-out infinite
+}
+
+.abt-pines use:nth-child(2n) {
+    animation-duration: 11s, 2.9s;
+    animation-delay: -3s, -.8s
+}
+
+.abt-pines use:nth-child(3n) {
+    animation-duration: 8s, 2.1s;
+    animation-delay: -5.5s, -1.4s
+}
+
+.abt-pines use:nth-child(5n) {
+    animation-duration: 12.5s, 3.3s;
+    animation-delay: -1.2s, -2.2s
+}
+
+.abt-palms use {
+    animation-name: abtGustPalm, abtShiver
+}
+
+.abt-palms use:nth-child(2) {
+    animation-duration: 10s, 2.6s;
+    animation-delay: -4s, -1s
+}
+
+.abt-palms use:nth-child(3) {
+    animation-duration: 8.5s, 2.2s;
+    animation-delay: -6s, -.5s
+}
+
+.abt-win {
+    animation: abtFlicker 4.2s ease-in-out infinite
+}
+
+.abt-win.w2 {
+    animation-delay: -1.7s
+}
+
+.abt-lodgeglow {
+    animation: abtPulse 4.5s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center
+}
+
+.abt-flies circle {
+    animation: abtFly 7s ease-in-out infinite
+}
+
+.abt-flies circle:nth-child(2) {
+    animation-delay: -2s
+}
+
+.abt-flies circle:nth-child(3) {
+    animation-delay: -4s
+}
+
+.abt-flies circle:nth-child(4) {
+    animation-delay: -5s
+}
+
+.abt-flies circle:nth-child(5) {
+    animation-delay: -6s
+}
+
+.abt-birds {
+    animation: abtBird 26s linear infinite
+}
+
+.abt__motes,
+.abt__petals {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden
+}
+
+.abt-mote {
+    position: absolute;
+    bottom: -4%;
+    left: var(--x);
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    background: #ffd98a;
+    box-shadow: 0 0 8px 2px rgba(255, 200, 110, .6);
+    opacity: 0;
+    animation: abtRise var(--t) var(--dl) linear infinite
+}
+
+.abt-petal {
+    position: absolute;
+    top: -6%;
+    left: var(--x);
+    width: var(--s);
+    height: calc(var(--s) * 1.4);
+    background: var(--c);
+    border-radius: 80% 0 80% 0;
+    opacity: 0;
+    animation: abtFall var(--t) var(--dl) linear infinite
+}
+
+/* ----- content ----- */
+.abt__wrap {
+    position: relative;
+    z-index: 2;
+    width: min(1240px, 100% - 2.5rem);
+    margin-inline: auto;
+    padding: 2.6rem 0 3.4rem
+}
+
+.abt__copy {
+    max-width: 600px
+}
+
+.abt__script {
+    font: 400 clamp(2.1rem, 3.4vw, 2.9rem)/1 var(--abt-script);
+    color: #f3c675;
+    margin-bottom: -.4rem;
+    padding-left: .15em;
+    text-shadow: 0 2px 18px rgba(233, 164, 60, .4);
+    animation: abtScript 5s ease-in-out infinite
+}
+
+.abt__titlewrap {
+    position: relative;
+    display: inline-block
+}
+
+.abt__titlewrap::before {
+    content: "";
+    position: absolute;
+    inset: -35% -12%;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgba(233, 164, 60, .3), transparent 72%);
+    animation: abtGlow 5s ease-in-out infinite;
+    pointer-events: none
+}
+
+.abt__title {
+    font: 600 clamp(3rem, 6.4vw, 5rem)/1.08 var(--abt-display);
+    letter-spacing: .14em;
+    margin-right: -.14em;
+    white-space: nowrap;
+    color: #f1be62;
+    text-shadow: 0 6px 24px rgba(233, 164, 60, .3)
+}
+
+/* each letter: solid gold underneath (always visible) + animated gradient on top */
+.abt__title i {
+    position: relative;
+    display: inline-block;
+    font-style: normal;
+    color: #eeb556;
+    scale: var(--k, 1);
+    filter: brightness(var(--b, 1));
+    transition: scale .25s var(--ease), filter .25s
+}
+
+.abt__title i::after {
+    content: attr(data-ch);
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    background: linear-gradient(105deg, #c58f35 0, #e9a43c .28, #f7dc9a .42, #fff6d4 .5, #f7dc9a .58, #e9a43c .72, #c58f35 1);
+    background-size: 320% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    text-shadow: none
+}
+
+.abt:not(.is-in) .abt__title i {
+    opacity: 0
+}
+
+.abt.is-in .abt__title i {
+    animation: abtLetterIn 1.2s calc(.15s + var(--i) * .1s) var(--ease) backwards, abtFloat 5s calc(var(--i) * -.8s) ease-in-out infinite
+}
+
+.abt.is-in .abt__title i::after {
+    animation: abtShine 6s calc(1.8s + var(--i) * .18s) ease-in-out infinite
+}
+
+.abt__spark {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: #fff3c8;
+    clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+    opacity: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 0 6px #ffd37a)
+}
+
+.abt.is-in .abt__spark {
+    animation: abtSpark 4.5s var(--sd) ease-in-out infinite
+}
+
+.abt__rule {
+    width: clamp(170px, 20vw, 240px);
+    height: auto;
+    margin: .7rem 0 1.4rem
+}
+
+.abt-draw {
+    stroke-dasharray: 260;
+    stroke-dashoffset: 260
+}
+
+.abt.is-in .abt-draw {
+    animation: abtDraw 1.8s .5s var(--ease) forwards
+}
+
+.abt__text {
+    display: grid;
+    gap: .9rem;
+    max-width: 34rem
+}
+
+.abt__text p {
+    font: 400 clamp(.92rem, .2vw + .88rem, 1rem)/1.55 var(--sans);
+    color: rgba(244, 234, 215, .88)
+}
+
+.abt__text .hl {
+    color: #f3b650;
+    font: 600 clamp(1rem, .35vw + .95rem, 1.14rem)/1.45 var(--abt-display);
+    letter-spacing: .02em;
+    padding-left: 1rem;
+    border-left: 2px solid rgba(233, 164, 60, .7)
+}
+
+.ln {
+    display: block;
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(3px);
+    transition: opacity .9s var(--ease) var(--d, 0s), transform .9s var(--ease) var(--d, 0s), filter .9s var(--ease) var(--d, 0s)
+}
+
+[data-r] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 1s var(--ease) var(--d, 0s), transform 1s var(--ease) var(--d, 0s)
+}
+
+.abt.is-in .ln,
+.abt.is-in [data-r] {
+    opacity: 1;
+    transform: none;
+    filter: none
+}
+
+.abt__thanks {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    margin-top: .2rem;
+    color: #f3c675;
+    font: italic 500 clamp(1.05rem, .5vw + 1rem, 1.25rem)/1.35 var(--serif) !important
+}
+
+.abt__thanks svg {
+    flex: none;
+    width: 36px;
+    height: auto;
+    transform-origin: 50% 100%
+}
+
+.abt.is-in .abt__thanks svg {
+    animation: abtSway 5s 2.4s ease-in-out infinite
+}
+
+/* collapsible rest of the story (JS turns this on only when the section would pass 600px) */
+.abt__more {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows .6s var(--ease)
+}
+
+.abt__more-in {
+    display: grid;
+    gap: .9rem;
+    overflow: hidden;
+    min-height: 0
+}
+
+.abt__toggle {
+    display: none;
+    align-items: center;
+    gap: .5rem;
+    margin-top: 1rem;
+    padding: .6rem 1.2rem;
+    border-radius: 999px;
+    border: 1px solid rgba(233, 164, 60, .7);
+    background: rgba(14, 42, 32, .55);
+    color: #f3c675;
+    font: 600 .85rem var(--sans);
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: background .3s
+}
+
+.abt__toggle:hover {
+    background: rgba(233, 164, 60, .18)
+}
+
+.abt__toggle svg {
+    transition: transform .4s var(--ease)
+}
+
+.abt.is-collapsible .abt__toggle {
+    display: inline-flex
+}
+
+.abt.is-collapsible:not(.is-open) .abt__more {
+    grid-template-rows: 0fr
+}
+
+.abt.is-collapsible:not(.is-open) .abt__more-in {
+    visibility: hidden
+}
+
+.abt.is-open .abt__toggle svg {
+    transform: rotate(180deg)
+}
+
+/* painting in an arch (wide screens) */
+.abt__portrait {
+    position: absolute;
+    z-index: 2;
+    right: max(1.5rem, calc((100% - 1240px) / 2));
+    bottom: 3.6rem;
+    height: min(360px, 62%);
+    aspect-ratio: 3/4;
+    border-radius: 999px 999px 18px 18px;
+    overflow: hidden;
+    border: 2px solid #e9a43c;
+    background: #ecdcb9;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, .55), 0 0 0 7px rgba(14, 42, 32, .85), 0 0 40px rgba(233, 164, 60, .28);
+    transition: transform .6s var(--ease)
+}
+
+.abt__portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 88% 22%;
+    animation: abtBreathe 9s ease-in-out infinite
+}
+
+/* ----- keyframes ----- */
+@keyframes abtDraw {
+    to {
+        stroke-dashoffset: 0
+    }
+}
+
+@keyframes abtLetterIn {
+    from {
+        opacity: 0;
+        transform: translateY(.5em) rotate(5deg);
+        filter: blur(10px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+        filter: blur(0)
+    }
+}
+
+@keyframes abtShine {
+    0% {
+        background-position: 100% 0
+    }
+
+    45%,
+    100% {
+        background-position: 0 0
+    }
+}
+
+@keyframes abtFloat {
+
+    0%,
+    100% {
+        translate: 0 0
+    }
+
+    50% {
+        translate: 0 -4px
+    }
+}
+
+@keyframes abtGlow {
+
+    0%,
+    100% {
+        opacity: .55;
+        transform: scale(.96)
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.06)
+    }
+}
+
+@keyframes abtSpark {
+
+    0%,
+    70%,
+    100% {
+        opacity: 0;
+        transform: scale(.2) rotate(0)
+    }
+
+    80% {
+        opacity: 1;
+        transform: scale(1) rotate(90deg)
+    }
+
+    90% {
+        opacity: 0;
+        transform: scale(.4) rotate(180deg)
+    }
+}
+
+@keyframes abtScript {
+
+    0%,
+    100% {
+        text-shadow: 0 2px 14px rgba(233, 164, 60, .3)
+    }
+
+    50% {
+        text-shadow: 0 2px 26px rgba(233, 164, 60, .65)
+    }
+}
+
+@keyframes abtGust {
+
+    0%,
+    100% {
+        transform: skewX(0)
+    }
+
+    30% {
+        transform: skewX(-.5deg)
+    }
+
+    55% {
+        transform: skewX(.15deg)
+    }
+
+    80% {
+        transform: skewX(.55deg)
+    }
+}
+
+@keyframes abtGustPalm {
+
+    0%,
+    100% {
+        transform: skewX(0)
+    }
+
+    35% {
+        transform: skewX(-1deg)
+    }
+
+    60% {
+        transform: skewX(.3deg)
+    }
+
+    85% {
+        transform: skewX(1.1deg)
+    }
+}
+
+@keyframes abtShiver {
+
+    0%,
+    100% {
+        rotate: 0deg
+    }
+
+    25% {
+        rotate: .22deg
+    }
+
+    50% {
+        rotate: -.18deg
+    }
+
+    75% {
+        rotate: .15deg
+    }
+}
+
+@keyframes abtSway {
+
+    0%,
+    100% {
+        transform: rotate(-1.6deg)
+    }
+
+    50% {
+        transform: rotate(1.6deg)
+    }
+}
+
+@keyframes abtBreathe {
+
+    0%,
+    100% {
+        transform: scale(1)
+    }
+
+    50% {
+        transform: scale(1.05)
+    }
+}
+
+@keyframes abtPulse {
+
+    0%,
+    100% {
+        opacity: .8;
+        transform: scale(1)
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.07)
+    }
+}
+
+@keyframes abtRays {
+
+    0%,
+    100% {
+        opacity: .04
+    }
+
+    50% {
+        opacity: .11
+    }
+}
+
+@keyframes abtTwinkle {
+
+    0%,
+    100% {
+        opacity: .25
+    }
+
+    50% {
+        opacity: 1
+    }
+}
+
+@keyframes abtShoot {
+
+    0%,
+    93% {
+        opacity: 0;
+        transform: translate(0, 0)
+    }
+
+    94% {
+        opacity: 1
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-200px, 100px)
+    }
+}
+
+@keyframes abtCloud {
+    from {
+        transform: translateX(-90px)
+    }
+
+    to {
+        transform: translateX(120px)
+    }
+}
+
+@keyframes abtGlit {
+
+    0%,
+    100% {
+        opacity: .35;
+        transform: translateX(-5px)
+    }
+
+    50% {
+        opacity: .9;
+        transform: translateX(5px)
+    }
+}
+
+@keyframes abtWave {
+    from {
+        transform: translateX(0)
+    }
+
+    to {
+        transform: translateX(-60px)
+    }
+}
+
+@keyframes abtFoam {
+    to {
+        stroke-dashoffset: -140
+    }
+}
+
+@keyframes abtMist {
+    from {
+        transform: translateX(-30px)
+    }
+
+    to {
+        transform: translateX(30px)
+    }
+}
+
+@keyframes abtFlicker {
+
+    0%,
+    100% {
+        opacity: 1
+    }
+
+    45% {
+        opacity: .7
+    }
+
+    60% {
+        opacity: .95
+    }
+}
+
+@keyframes abtFly {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+        opacity: .2
+    }
+
+    50% {
+        transform: translate(16px, -20px);
+        opacity: 1
+    }
+}
+
+@keyframes abtBird {
+    from {
+        transform: translate(-200px, 40px)
+    }
+
+    to {
+        transform: translate(700px, -60px)
+    }
+}
+
+@keyframes abtRise {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0)
+    }
+
+    15% {
+        opacity: .9
+    }
+
+    85% {
+        opacity: .6
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(var(--dx), -105vh)
+    }
+}
+
+@keyframes abtFall {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(0)
+    }
+
+    10% {
+        opacity: .9
+    }
+
+    90% {
+        opacity: .7
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-80px, 110vh) rotate(420deg)
+    }
+}
+
+/* ----- responsive ----- */
+@media (max-width:1100px) {
+    .abt__portrait {
+        display: none
+    }
+}
+
+@media (max-width:900px) {
+    .abt__shade {
+        background: linear-gradient(180deg, #0e2a20 0, rgba(14, 42, 32, 0) 10%), linear-gradient(180deg, rgba(6, 20, 15, .9) 0, rgba(6, 20, 15, .7) 50%, rgba(6, 20, 15, .86) 100%)
+    }
+}
+
+@media (max-width:760px) {
+    .abt {
+        min-height: 0
+    }
+
+    .abt__wrap {
+        padding: 2.4rem 0 3.2rem
+    }
+
+    .abt__title {
+        font-size: clamp(2.7rem, 15vw, 4rem);
+        letter-spacing: .12em
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    .ln,
+    [data-r] {
+        opacity: 1;
+        transform: none;
+        filter: none
+    }
+
+    .abt-draw {
+        stroke-dashoffset: 0
+    }
+
+    .abt * {
+        animation: none !important;
+        transition: none !important
+    }
+
+    .abt:not(.is-in) .abt__title i {
+        opacity: 1
+    }
+
+    .abt-mote,
+    .abt-petal,
+    .abt__spark {
+        display: none
+    }
+}
+
+.no-js .ln,
+.no-js [data-r] {
+    opacity: 1;
+    transform: none;
+    filter: none
+}

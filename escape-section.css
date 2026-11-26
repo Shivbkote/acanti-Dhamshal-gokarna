@@ -1,0 +1,634 @@
+/* ===== OUR PROPERTIES — self-contained; paste at the end of style.css =====
+   (delete any older .props / .prop / .chip / .esc-* rules first) */
+.esc {
+    --e-gold: #e9a43c;
+    --e-cream: #f4ead7;
+    --e-forest: #0e2a20;
+    --e-card-h: 340px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 2.2rem 0 2.4rem;
+    background:
+        radial-gradient(ellipse 50% 70% at 12% 80%, rgba(233, 164, 60, .14), transparent 70%),
+        radial-gradient(ellipse 50% 70% at 90% 85%, rgba(240, 128, 60, .16), transparent 70%),
+        linear-gradient(180deg, #0e2a20 0, #0b2219 100%);
+    color: #fff;
+}
+
+.esc *,
+.esc *::before,
+.esc *::after {
+    box-sizing: border-box
+}
+
+.esc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0
+}
+
+.esc h2,
+.esc h3,
+.esc p {
+    margin: 0
+}
+
+.esc a {
+    color: inherit;
+    text-decoration: none
+}
+
+/* background vectors */
+.esc__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none
+}
+
+.esc__bg svg {
+    position: absolute;
+    bottom: 0;
+    height: 100%;
+    width: 52%
+}
+
+.esc__bg-hills {
+    left: 0
+}
+
+.esc__bg-sea {
+    right: 0
+}
+
+.esc__fireflies circle {
+    animation: escFloat 6s ease-in-out infinite
+}
+
+.esc__fireflies circle:nth-child(2) {
+    animation-delay: 1.5s
+}
+
+.esc__fireflies circle:nth-child(3) {
+    animation-delay: 3s
+}
+
+.esc__fireflies circle:nth-child(4) {
+    animation-delay: 4.5s
+}
+
+.esc__waves {
+    animation: escWave 9s linear infinite
+}
+
+/* header */
+.esc__wrap {
+    width: min(1020px, 100% - 2.5rem);
+    margin-inline: auto
+}
+
+.esc__head {
+    text-align: center;
+    margin-bottom: 1.4rem
+}
+
+.esc__eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .9rem;
+    font-size: .72rem;
+    letter-spacing: .3em;
+    color: var(--e-gold)
+}
+
+.esc__eyebrow i {
+    width: 48px;
+    height: 1px;
+    background: rgba(233, 164, 60, .7)
+}
+
+.esc__head h2 {
+    font: 500 clamp(2rem, 3.6vw, 2.7rem)/1.1 var(--serif, "Cormorant Garamond", Georgia, serif);
+    margin: .5rem 0 .4rem
+}
+
+.esc__lead {
+    font-size: .95rem;
+    opacity: .9
+}
+
+/* grid (desktop: two compact cards) */
+.esc__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem
+}
+
+.esc-card {
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+    --px: 50%;
+    --py: 50%;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    height: var(--e-card-h);
+    border: 1px solid rgba(233, 164, 60, .6);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .4);
+    transition: transform .4s cubic-bezier(.2, .7, .2, 1), box-shadow .4s, border-color .3s;
+}
+
+.esc-card--d {
+    border-radius: 110px 24px 24px 24px
+}
+
+/* arch-shaped corner = mountain */
+.esc-card--g {
+    border-radius: 24px 110px 24px 24px
+}
+
+/* mirrored = coast */
+.esc-card:hover,
+.esc-card:focus-within {
+    transform: translateY(-6px);
+    border-color: var(--e-gold);
+    box-shadow: 0 22px 46px rgba(0, 0, 0, .5), 0 0 22px rgba(233, 164, 60, .18)
+}
+
+/* photo + painted fallback */
+.esc-media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden
+}
+
+.esc-art,
+.esc-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s cubic-bezier(.2, .7, .2, 1)
+}
+
+.esc-card:hover .esc-photo,
+.esc-card:hover .esc-art {
+    transform: scale(1.06)
+}
+
+.esc-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(5, 18, 13, .62) 0, rgba(5, 18, 13, .16) 38%, rgba(5, 18, 13, 0) 62%), radial-gradient(circle 200px at var(--px) var(--py), rgba(255, 236, 190, .14), transparent 70%)
+}
+
+.esc-card--g .esc-media::after {
+    background: linear-gradient(0deg, rgba(28, 12, 30, .62) 0, rgba(28, 12, 30, .16) 38%, rgba(28, 12, 30, 0) 62%), radial-gradient(circle 200px at var(--px) var(--py), rgba(255, 236, 190, .14), transparent 70%)
+}
+
+.esc-media::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(0deg, rgba(5, 18, 13, .78) 0, rgba(5, 18, 13, .25) 65%, rgba(5, 18, 13, .05) 100%);
+    opacity: 0;
+    transition: opacity .45s
+}
+
+.esc-media::after {
+    z-index: 1
+}
+
+.esc-w {
+    animation: escWave 7s linear infinite
+}
+
+/* badge */
+.esc-badge {
+    position: absolute;
+    top: 1rem;
+    padding: .3rem .85rem;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 600;
+    background: rgba(8, 24, 18, .7);
+    border: 1px solid rgba(233, 164, 60, .65);
+    color: #fff
+}
+
+.esc-card--d .esc-badge {
+    right: 1rem
+}
+
+.esc-card--g .esc-badge {
+    left: 1rem
+}
+
+/* text: only location + title show by default. Details open on hover / focus (desktop) or tap (mobile) */
+.esc-panel {
+    position: absolute;
+    left: .75rem;
+    right: .75rem;
+    bottom: .75rem;
+    padding: .85rem 1.1rem;
+    border-radius: 18px;
+    background: rgba(6, 22, 16, 0);
+    border: 1px solid transparent;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .75), 0 2px 14px rgba(0, 0, 0, .6);
+    transition: background-color .45s, border-color .45s, -webkit-backdrop-filter .45s, backdrop-filter .45s
+}
+
+.esc-card--g .esc-panel {
+    background: rgba(30, 14, 32, 0)
+}
+
+.esc-chip {
+    display: inline-block;
+    max-width: calc(100% - 46px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: top;
+    padding: .22rem .75rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .4);
+    border: 1px solid rgba(255, 255, 255, .2);
+    font-size: .74rem;
+    font-weight: 500
+}
+
+.esc-panel h3 {
+    font: 600 clamp(1.7rem, 2.6vw, 2.15rem)/1.1 var(--serif, "Cormorant Garamond", Georgia, serif);
+    margin: .45rem 0 0
+}
+
+.esc-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-top: .7rem
+}
+
+.esc-tags li {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .22rem .7rem;
+    border-radius: 999px;
+    font-size: .74rem;
+    font-weight: 500;
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(233, 164, 60, .5)
+}
+
+.esc-tags li::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--e-gold)
+}
+
+.esc-more {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows .45s cubic-bezier(.2, .7, .2, 1), opacity .35s
+}
+
+.esc-more>div {
+    overflow: hidden;
+    min-height: 0
+}
+
+.esc-more p {
+    font-size: .92rem;
+    line-height: 1.5;
+    color: #fff;
+    margin-top: .7rem
+}
+
+.esc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    margin: .75rem 0 .1rem;
+    padding: .55rem 1.15rem;
+    border-radius: 999px;
+    background: var(--e-gold);
+    color: var(--e-forest);
+    font-weight: 600;
+    font-size: .86rem;
+    text-shadow: none;
+    transition: filter .3s
+}
+
+.esc-btn span {
+    transition: transform .3s
+}
+
+.esc-btn:hover {
+    filter: brightness(1.1)
+}
+
+.esc-btn:hover span {
+    transform: translateX(4px)
+}
+
+/* "open" state = tap (is-open) — same look as hover */
+.esc-card.is-open .esc-panel {
+    background: rgba(6, 22, 16, .55);
+    border-color: rgba(255, 255, 255, .18);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px)
+}
+
+.esc-card--g.is-open .esc-panel {
+    background: rgba(30, 14, 32, .55)
+}
+
+.esc-card.is-open .esc-more {
+    grid-template-rows: 1fr;
+    opacity: 1
+}
+
+.esc-card.is-open .esc-media::before {
+    opacity: 1
+}
+
+@media (hover:hover) {
+
+    .esc-card:hover .esc-panel,
+    .esc-card:focus-within .esc-panel {
+        background: rgba(6, 22, 16, .55);
+        border-color: rgba(255, 255, 255, .18);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px)
+    }
+
+    .esc-card--g:hover .esc-panel,
+    .esc-card--g:focus-within .esc-panel {
+        background: rgba(30, 14, 32, .55)
+    }
+
+    .esc-card:hover .esc-more,
+    .esc-card:focus-within .esc-more {
+        grid-template-rows: 1fr;
+        opacity: 1
+    }
+
+    .esc-card:hover .esc-media::before,
+    .esc-card:focus-within .esc-media::before {
+        opacity: 1
+    }
+}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+    .esc-card.is-open .esc-panel {
+        background: rgba(6, 22, 16, .88)
+    }
+
+    .esc-card--g.is-open .esc-panel {
+        background: rgba(30, 14, 32, .88)
+    }
+}
+
+/* + / x button (touch & mobile only) */
+.esc-toggle {
+    display: none;
+    position: absolute;
+    top: .7rem;
+    right: .75rem;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--e-gold);
+    background: rgba(8, 24, 18, .6);
+    color: var(--e-gold);
+    font: 400 1.4rem/1 system-ui, sans-serif;
+    cursor: pointer;
+    text-shadow: none;
+    place-items: center;
+    transition: transform .35s, background .3s, color .3s
+}
+
+.esc-card.is-open .esc-toggle {
+    transform: rotate(45deg);
+    background: var(--e-gold);
+    color: var(--e-forest)
+}
+
+@media (hover:none),
+(max-width:760px) {
+    .esc-toggle {
+        display: grid
+    }
+}
+
+.esc__dots {
+    display: none
+}
+
+/* reveal (only active when JS runs) */
+.esc-js .esc-card {
+    opacity: 0;
+    transform: translateY(22px)
+}
+
+.esc-js .esc-card.is-in {
+    opacity: 1;
+    transform: none
+}
+
+.esc-js .esc-card.is-in:hover,
+.esc-js .esc-card.is-in:focus-within {
+    transform: translateY(-6px)
+}
+
+.esc-js .esc-card--g {
+    transition-delay: .12s
+}
+
+@keyframes escFloat {
+    50% {
+        transform: translateY(-14px);
+        opacity: .3
+    }
+}
+
+@keyframes escWave {
+    to {
+        transform: translateX(120px)
+    }
+}
+
+
+/* ===== mobile: swipeable cards, two vector paintings top & bottom ===== */
+@media (max-width:760px) {
+    .esc {
+        padding: 1.8rem 0 1.6rem;
+        --e-card-h: 372px
+    }
+
+    .esc__bg svg {
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 55%
+    }
+
+    .esc__bg-hills {
+        top: 0;
+        bottom: auto;
+        height: 50%
+    }
+
+    /* hills painting behind the heading */
+    .esc__bg-sea {
+        bottom: 0;
+        top: auto;
+        height: 50%
+    }
+
+    /* sea painting behind the dots */
+    .esc__wrap {
+        width: 100%
+    }
+
+    .esc__head {
+        padding-inline: 1.25rem;
+        margin-bottom: 1rem
+    }
+
+    .esc__lead {
+        display: none
+    }
+
+    .esc__grid {
+        display: flex;
+        gap: .9rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: .4rem 1.25rem .6rem;
+        scroll-padding-inline: 1.25rem;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none
+    }
+
+    .esc__grid::-webkit-scrollbar {
+        display: none
+    }
+
+    .esc-card {
+        flex: 0 0 84%;
+        scroll-snap-align: center;
+        --e-card-h: 372px
+    }
+
+    .esc-card--d {
+        border-radius: 80px 22px 22px 22px
+    }
+
+    .esc-card--g {
+        border-radius: 22px 80px 22px 22px
+    }
+
+    .esc-card:hover,
+    .esc-card:focus-within {
+        transform: none
+    }
+
+    .esc-js .esc-card.is-in:hover {
+        transform: none
+    }
+
+    .esc-more p {
+        font-size: .9rem;
+        line-height: 1.45
+    }
+
+    .esc-btn {
+        width: 100%;
+        justify-content: center
+    }
+
+    .esc__dots {
+        display: flex;
+        justify-content: center;
+        gap: .5rem;
+        margin-top: .4rem
+    }
+
+    .esc__dots button {
+        width: 9px;
+        height: 9px;
+        padding: 0;
+        border-radius: 50%;
+        border: 1px solid var(--e-gold);
+        background: transparent;
+        cursor: pointer;
+        transition: .3s
+    }
+
+    .esc__dots button.is-on {
+        width: 26px;
+        border-radius: 9px;
+        background: var(--e-gold)
+    }
+}
+
+@media (min-width:761px) and (max-width:960px) {
+    .esc {
+        --e-card-h: 350px
+    }
+
+    .esc-card--d {
+        border-radius: 80px 22px 22px 22px
+    }
+
+    .esc-card--g {
+        border-radius: 22px 80px 22px 22px
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .esc * {
+        animation: none !important;
+        transition: none !important
+    }
+
+    .esc-js .esc-card {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@media (max-width:380px) {
+    .esc-card {
+        flex-basis: 88%
+    }
+
+    .esc-panel h3 {
+        font-size: 1.6rem
+    }
+
+    .esc-panel {
+        left: .55rem;
+        right: .55rem;
+        bottom: .55rem;
+        padding: .75rem .85rem
+    }
+}
+
+@media (min-width:1280px) {
+    .esc {
+        --e-card-h: 350px
+    }
+}
