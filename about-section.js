@@ -45,25 +45,40 @@
   var setView = function () { if (scene) scene.setAttribute('viewBox', mq.matches ? '700 0 560 600' : '0 0 1600 600'); };
   setView();
 
-  /* 5. Keep the section at 600px or less: long story folds behind a button */
-  var fit = function () {
-    sec.classList.remove('is-collapsible');
-    if (wrap.offsetHeight > 600) sec.classList.add('is-collapsible');
-    if (btn) btn.setAttribute('aria-expanded', String(sec.classList.contains('is-open') && sec.classList.contains('is-collapsible')));
+  /* 5. "Read our story": on mobile AND desktop the rest of the story stays folded
+        until the visitor clicks the button. It folds again by itself when the
+        visitor scrolls away from the section. */
+  if (btn) sec.classList.add('is-collapsible');          /* always collapsible (button always visible) */
+
+  var setOpen = function (open) {
+    sec.classList.toggle('is-open', open);
+    if (btn) {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.firstElementChild.textContent = open ? 'Show less' : 'Read our story';
+    }
   };
+
   if (btn) btn.addEventListener('click', function () {
     var open = !sec.classList.contains('is-open');
-    sec.classList.toggle('is-open', open);
-    btn.setAttribute('aria-expanded', String(open));
-    btn.firstElementChild.textContent = open ? 'Show less' : 'Read our story';
+    setOpen(open);
     if (!open) sec.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
   });
+
+  /* auto-close when the section leaves the screen (user scrolled down or up past it) */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting && sec.classList.contains('is-open')) setOpen(false);
+    }, { threshold: 0 }).observe(sec);
+  }
+
+  /* close with the Escape key too */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && sec.classList.contains('is-open')) setOpen(false);
+  });
+
   var timer;
-  var refit = function () { clearTimeout(timer); timer = setTimeout(function () { setView(); fit(); }, 120); };
+  var refit = function () { clearTimeout(timer); timer = setTimeout(setView, 120); };
   window.addEventListener('resize', refit);
-  window.addEventListener('load', fit);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  fit();
 
   if (reduce) return;
 
