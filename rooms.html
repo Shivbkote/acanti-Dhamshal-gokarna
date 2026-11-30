@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stays & Rooms · The Acanti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f2a1f;--bg2:#143828;--card:#17402f;--gold:#e9a23b;--ink:#f4efe3;--mut:#b9c7bd;--r:22px}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;transition:background .5s}
+body[data-stay=gokarna]{--bg:#2a1a33;--bg2:#3a2140;--card:#4a2a47}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600}
+.art{position:fixed;inset:0;z-index:-1;opacity:.5;pointer-events:none}
+.art svg{width:100%;height:100%}.art .g{display:none}
+body[data-stay=gokarna] .art .g{display:block}body[data-stay=gokarna] .art .d{display:none}
+header{text-align:center;padding:56px 18px 20px}
+header small{letter-spacing:.3em;color:var(--gold);font-size:.75rem}
+header h1{font-size:clamp(2.2rem,6vw,3.8rem);margin:8px 0}
+header p{color:var(--mut)}
+.tabs{display:flex;gap:10px;justify-content:center;margin:22px 0;flex-wrap:wrap}
+.tabs button{background:#ffffff14;color:var(--ink);border:1px solid #ffffff30;padding:12px 22px;border-radius:99px;font:500 .95rem Inter;cursor:pointer}
+.tabs button.on{background:var(--gold);color:#241a08;border-color:var(--gold)}
+.grid{max-width:1150px;margin:auto;padding:10px 18px 70px;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:24px}
+.room{background:var(--card);border:1px solid #ffffff1c;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;animation:up .5s both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.sl::-webkit-scrollbar{display:none}
+.sl>*{flex:0 0 100%;scroll-snap-align:center;height:210px;object-fit:cover}
+.ph{background:linear-gradient(135deg,#2c6b55,#e9a23b55);display:grid;place-items:center;font:600 1.3rem 'Cormorant Garamond'}
+.dots{text-align:center;font-size:.7rem;color:var(--mut);padding-top:6px}
+.body{padding:16px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{font-size:1.7rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0}
+.tags li{font-size:.76rem;padding:5px 10px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff22}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:8px}
+.price{font:600 1.6rem 'Cormorant Garamond'}.price small{font:400 .75rem Inter;color:var(--mut)}
+.btn{background:var(--gold);color:#241a08;border:0;border-radius:99px;padding:12px 22px;font:600 .95rem Inter;cursor:pointer}
+.btn:disabled{opacity:.6}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:14px;z-index:9}
+.modal.open{display:flex}
+.sheet{background:var(--bg2);width:min(560px,100%);max-height:94vh;overflow:auto;border-radius:var(--r);padding:24px;border:1px solid #ffffff25}
+.sheet h2{font-size:2rem}
+label{display:block;font-size:.8rem;color:var(--mut);margin:12px 0 4px}
+input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff30;background:#0003;color:var(--ink);font:1rem Inter}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.pay label{margin:0;padding:12px;border:1px solid #ffffff30;border-radius:12px;color:var(--ink);cursor:pointer;display:flex;gap:8px;align-items:center}
+.pay input{width:auto}
+.sum{margin:16px 0;padding:14px;border-radius:14px;background:#ffffff10;display:flex;justify-content:space-between;align-items:center}
+.sum b{font:600 1.7rem 'Cormorant Garamond';color:var(--gold)}
+.x{float:right;background:none;border:0;color:var(--ink);font-size:1.6rem;cursor:pointer}
+.msg{color:#ffb4a8;font-size:.85rem;margin-top:8px;min-height:1em}
+.ok{text-align:center;padding:20px 0}.ok h2{color:var(--gold)}
+@media(max-width:480px){.row,.pay{grid-template-columns:1fr}}
+</style></head>
+<body data-stay="dharamshala">
+<div class="art"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+<g class="d" fill="none" stroke="#e9a23b" stroke-width="2" opacity=".5"><path d="M0 420 120 250l70 90 110-170 120 190 90-80 140 150 150-110"/><path d="M0 500 140 400l90 60 130-110 150 130 120-90 170 120"/></g>
+<g class="g" fill="none" stroke="#e9a23b" stroke-width="2" opacity=".5"><path d="M0 470q50-30 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0"/><path d="M0 520q50-30 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0"/><circle cx="620" cy="150" r="50"/><path d="M80 560V380q-60 0-70 30M80 380q60-10 70 20M80 380q0-50-40-60M80 380q10-50 60-50"/></g></svg></div>
+
+<header><small>OUR ROOMS</small><h1 id="title">Acanti Dharamshala</h1><p id="sub"></p></header>
+<div class="tabs" id="tabs"></div>
+<main class="grid" id="grid"></main>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+/* ====== CONFIG: edit these ====== */
+const API = "https://YOUR-FUNCTION-URL";            // from `firebase deploy` output (the "api" function URL)
+const RAZORPAY_KEY_ID = "rzp_test_XXXXXXXX";        // public key id only
+/* ================================= */
+
+const STAYS={
+ dharamshala:{name:"Acanti Dharamshala",sub:"Pine forest · Dhauladhar views · Dharamshala, Himachal Pradesh"},
+ gokarna:{name:"Acanti Gokarna",sub:"Beach walks · Sunsets · Palm shade · Gokarna, Karnataka"}};
+/* images: add your photo paths, e.g. ["img/rooms/deluxe1.jpg","img/rooms/deluxe2.jpg"]. Empty = painted placeholder */
+const ROOMS=[
+ {id:"d-superdeluxe",stay:"dharamshala",name:"Super Deluxe Room",price:6000,img:[],tags:["Panoramic Pine Valley View","Private Bathroom","Free Wi-Fi","Premium Interiors","Spacious Seating Area"]},
+ {id:"d-deluxe",stay:"dharamshala",name:"Deluxe Room",price:5000,img:[],tags:["Pine Valley View","Private Bathroom","Free Wi-Fi","Seating Area","Spacious Room"]},
+ {id:"d-family",stay:"dharamshala",name:"Family Room",price:7000,img:[],tags:["Pine Valley View","Private Bathroom","Free Wi-Fi","Ideal for Families","Spacious Layout"]},
+ {id:"d-suite",stay:"dharamshala",name:"Family Suite",price:8000,img:[],tags:["Panoramic Pine Valley View","Private Bathroom","Free Wi-Fi","Separate Living Area","Premium Interiors"]},
+ {id:"d-standard",stay:"dharamshala",name:"Standard Room",price:4000,img:[],tags:["Nature View","Private Bathroom","Free Wi-Fi","Smart TV","Tea/Coffee Maker","Cozy Stay"]},
+ {id:"g-tent",stay:"gokarna",name:"Luxury Tent",price:3000,img:[],tags:["Mountain View","Air Conditioning","Private Pool Access","Free Wi-Fi","Free Parking","Max 2 adults","35 m²"]},
+ {id:"g-double",stay:"gokarna",name:"Double Room",price:3500,img:[],tags:["35 m²","Free Wi-Fi","Free Parking","Restaurant on site"]}
+];
+const $=s=>document.querySelector(s), inr=n=>"₹"+n.toLocaleString("en-IN");
+let stay=new URLSearchParams(location.search).get("stay");
+if(!STAYS[stay])stay=location.hash.slice(1);
+if(!STAYS[stay])stay="dharamshala";
+
+function render(){
+ document.body.dataset.stay=stay;
+ $("#title").textContent=STAYS[stay].name;$("#sub").textContent=STAYS[stay].sub;
+ $("#tabs").innerHTML=Object.keys(STAYS).map(k=>`<button class="${k==stay?'on':''}" onclick="pick('${k}')">${STAYS[k].name}</button>`).join("");
+ $("#grid").innerHTML=ROOMS.filter(r=>r.stay==stay).map((r,i)=>`
+ <article class="room" style="animation-delay:${i*70}ms">
+  <div class="sl">${(r.img.length?r.img.map(s=>`<img src="${s}" alt="${r.name}" loading="lazy">`):[`<div class="ph">${r.name}</div>`]).join("")}</div>
+  ${r.img.length>1?'<div class="dots">‹ swipe for more photos ›</div>':''}
+  <div class="body"><h3>${r.name}</h3><ul class="tags">${r.tags.map(t=>`<li>${t}</li>`).join("")}</ul>
+  <div class="foot"><div class="price">${inr(r.price)}<small> / night</small></div><button class="btn" onclick="book('${r.id}')">Book now</button></div></div>
+ </article>`).join("");
+}
+function pick(k){stay=k;history.replaceState(null,"","?stay="+k);render()}
+
+let cur,nights=0,pm="razorpay";
+const today=new Date().toISOString().slice(0,10);
+function book(id){
+ cur=ROOMS.find(r=>r.id==id);nights=0;
+ $("#sheet").innerHTML=`<button class="x" onclick="closeM()">×</button>
+ <h2>${cur.name}</h2><p style="color:var(--mut)">${STAYS[cur.stay].name}</p>
+ <div class="row"><div><label>Check-in</label><input type="date" id="ci" min="${today}"></div><div><label>Check-out</label><input type="date" id="co" min="${today}"></div></div>
+ <label>Guests</label><select id="gu">${[1,2,3,4,5,6].map(n=>`<option>${n}</option>`).join("")}</select>
+ <label>Full name</label><input id="nm" autocomplete="name">
+ <div class="row"><div><label>Email</label><input id="em" type="email" autocomplete="email"></div><div><label>Phone (WhatsApp)</label><input id="ph" type="tel" autocomplete="tel" placeholder="+91…"></div></div>
+ <label>Payment</label><div class="pay"><label><input type="radio" name="pm" value="razorpay" checked> Pay online</label><label><input type="radio" name="pm" value="hotel"> Pay at hotel</label></div>
+ <div class="sum"><span id="ns">Select dates</span><b id="tot">—</b></div>
+ <button class="btn" style="width:100%" id="go" onclick="submit()">Confirm booking</button><div class="msg" id="err"></div>`;
+ $("#modal").classList.add("open");
+ ["ci","co"].forEach(i=>$("#"+i).onchange=calc);
+ document.querySelectorAll("[name=pm]").forEach(e=>e.onchange=()=>pm=e.value);pm="razorpay";
+}
+function closeM(){$("#modal").classList.remove("open")}
+function calc(){
+ const a=$("#ci").value,b=$("#co").value;if(a)$("#co").min=a;
+ nights=a&&b?Math.round((new Date(b)-new Date(a))/864e5):0;
+ $("#ns").textContent=nights>0?`${nights} night${nights>1?"s":""} × ${inr(cur.price)}`:"Select valid dates";
+ $("#tot").textContent=nights>0?inr(nights*cur.price):"—";
+}
+async function call(path,data){
+ const r=await fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+ const j=await r.json();if(!r.ok)throw new Error(j.error||"Something went wrong");return j;
+}
+async function submit(){
+ const err=$("#err"),btn=$("#go");err.textContent="";
+ const d={roomId:cur.id,checkIn:$("#ci").value,checkOut:$("#co").value,guests:+$("#gu").value,name:$("#nm").value.trim(),email:$("#em").value.trim(),phone:$("#ph").value.trim(),payment:pm};
+ if(nights<1)return err.textContent="Please choose valid dates.";
+ if(d.name.length<2)return err.textContent="Please enter your name.";
+ if(!/^\S+@\S+\.\S+$/.test(d.email))return err.textContent="Enter a valid email.";
+ if(d.phone.replace(/\D/g,"").length<10)return err.textContent="Enter a valid phone number.";
+ btn.disabled=true;btn.textContent="Please wait…";
+ try{
+  const res=await call("/book",d);
+  if(pm=="hotel")return done(res.bookingId,"Pay at hotel");
+  new Razorpay({key:RAZORPAY_KEY_ID,order_id:res.orderId,amount:res.amount,currency:"INR",name:"The Acanti",description:cur.name,
+   prefill:{name:d.name,email:d.email,contact:d.phone},theme:{color:"#e9a23b"},
+   handler:async p=>{try{await call("/verify",{bookingId:res.bookingId,...p});done(res.bookingId,"Paid online")}catch(e){err.textContent=e.message}},
+   modal:{ondismiss:()=>{btn.disabled=false;btn.textContent="Confirm booking"}}}).open();
+ }catch(e){err.textContent=e.message;btn.disabled=false;btn.textContent="Confirm booking"}
+}
+function done(id,how){
+ $("#sheet").innerHTML=`<div class="ok"><h2>Booking confirmed ✓</h2><p>Reference <b>${id}</b><br>${how}</p><p style="color:var(--mut);margin:14px 0">A confirmation has been sent to your email.</p><button class="btn" onclick="closeM()">Done</button></div>`;
+}
+$("#modal").onclick=e=>{if(e.target.id=="modal")closeM()};
+render();
+</script></body></html>
